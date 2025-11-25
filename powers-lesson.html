@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Powers & Exponents</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 5px;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            background: #fff;
+            border-radius: 15px;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-step {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #999;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .progress-step.active {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .progress-step.completed {
+            background: #4caf50;
+            color: white;
+        }
+
+        .progress-line {
+            flex: 1;
+            height: 4px;
+            background: #e0e0e0;
+            margin: 0 5px;
+            transition: background 0.3s ease;
+        }
+
+        .progress-line.completed {
+            background: #4caf50;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .big-number {
+            font-size: 24px;
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        /* Input */
+        input[type="text"], input[type="number"] {
+            padding: 12px 20px;
+            font-size: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 120px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        input.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        /* Counting Exercise */
+        .count-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        /* Power notation */
+        .power {
+            display: inline-block;
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .power sup {
+            font-size: 18px;
+            color: #764ba2;
+        }
+
+        /* Power input for reverse exercises */
+        .power-input {
+            display: inline-flex;
+            align-items: flex-start;
+            position: relative;
+            margin: 0 10px;
+        }
+
+        .power-input .base-input {
+            width: 80px;
+            padding: 12px 15px;
+            font-size: 24px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .power-input .exp-input {
+            width: 55px;
+            padding: 8px 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            margin-left: 2px;
+            margin-top: -8px;
+            background: #f8f9fa;
+        }
+
+        .power-input .base-input:focus,
+        .power-input .exp-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .power-input .base-input.correct,
+        .power-input .exp-input.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .power-input .base-input.incorrect,
+        .power-input .exp-input.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .reverse-prompt {
+            font-size: 22px;
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+        }
+
+        .equation {
+            font-size: 24px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* Grid for squares */
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .grid-example {
+            text-align: center;
+        }
+
+        .grid {
+            display: inline-grid;
+            gap: 2px;
+            background: #667eea;
+            padding: 2px;
+            border-radius: 5px;
+        }
+
+        .grid-cell {
+            width: 25px;
+            height: 25px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .grid-label {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Exercise containers */
+        .exercise {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .exercise-prompt {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .exercise-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #4caf50;
+        }
+
+        .feedback.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #f44336;
+        }
+
+        .feedback.info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #2196f3;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Quiz specific */
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .quiz-number {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f5f5ff;
+        }
+
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: #667eea10;
+        }
+
+        .quiz-option.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        /* Final score */
+        .final-score {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            color: white;
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .score-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .celebration {
+            font-size: 48px;
+            margin: 20px 0;
+        }
+
+        /* Intro */
+        .intro-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .intro-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Step indicator */
+        .step-label {
+            font-size: 14px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        /* Reveal button */
+        .reveal-area {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border: 2px dashed #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .revealed-content {
+            display: none;
+        }
+
+        .revealed-content.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .section {
+                padding: 25px;
+            }
+            
+            h1 { font-size: 24px; }
+            h2 { font-size: 18px; }
+            p { font-size: 16px; }
+            
+            .big-number {
+                font-size: 18px;
+                padding: 10px 15px;
+            }
+            
+            .exercise-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-step active" id="step1">1</div>
+                <div class="progress-line" id="line1"></div>
+                <div class="progress-step" id="step2">2</div>
+                <div class="progress-line" id="line2"></div>
+                <div class="progress-step" id="step3">3</div>
+                <div class="progress-line" id="line3"></div>
+                <div class="progress-step" id="step4">4</div>
+                <div class="progress-line" id="line4"></div>
+                <div class="progress-step" id="step5">5</div>
+                <div class="progress-line" id="line5"></div>
+                <div class="progress-step" id="step6">6</div>
+            </div>
+        </div>
+
+        <!-- Section 1: The Tedious Writing Problem -->
+        <div class="section active" id="section1">
+            <div class="step-label">Section 1</div>
+            <h1>The Tedious Writing Problem</h1>
+            
+            <p>Here's a number for you. Take a look:</p>
+            
+            <div class="big-number">2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2</div>
+            
+            <p><strong>How many 2s are there?</strong> Go ahead and count them. (Yes, actually count!)</p>
+            
+            <div class="count-input">
+                <span>I counted:</span>
+                <input type="number" id="countInput" min="1" max="20" placeholder="?">
+                <span>twos</span>
+                <button class="btn" onclick="checkCount()">Check</button>
+            </div>
+            
+            <div class="feedback" id="countFeedback"></div>
+            
+            <div class="revealed-content" id="section1Reveal">
+                <div class="highlight">
+                    <p><strong>That was annoying, wasn't it?</strong></p>
+                    <p>Imagine if you had to write "2 multiplied by itself 100 times." Your hand would fall off!</p>
+                </div>
+                
+                <p>Mathematicians got tired of writing the same number over and over. So they invented a <strong>shorthand notation</strong>.</p>
+                
+                <p>Instead of writing:</p>
+                <div class="equation">2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2</div>
+                
+                <p>They write:</p>
+                <div class="equation">
+                    <span class="power">2<sup>10</sup></span>
+                </div>
+                
+                <p>That little raised number tells you: <strong>"multiply ten 2s together."</strong></p>
+                
+                <div class="highlight">
+                    <p>✨ <strong>This is called a "power" or "exponent."</strong> It's not a new kind of math — it's just a shorter way to write something you already understand!</p>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <div></div>
+                <button class="btn" onclick="goToSection(2)" id="next1" disabled>Continue →</button>
+            </div>
+        </div>
+
+        <!-- Section 2: What the Notation Actually Means -->
+        <div class="section" id="section2">
+            <div class="step-label">Section 2</div>
+            <h1>What the Notation Actually Means</h1>
+            
+            <p>Let's break down this new notation:</p>
+            
+            <div class="equation" style="font-size: 48px;">
+                <span style="color: #667eea;">3</span><sup style="color: #764ba2; font-size: 28px;">4</sup>
+            </div>
+            
+            <div class="highlight">
+                <p><span style="color: #667eea; font-weight: bold; font-size: 22px;">3</span> is called the <strong>BASE</strong> — it's the number we're multiplying</p>
+                <p><span style="color: #764ba2; font-weight: bold; font-size: 22px;">4</span> is called the <strong>EXPONENT</strong> — it tells us how many times the base appears</p>
+            </div>
+            
+            <p>So <span class="power">3<sup>4</sup></span> means:</p>
+            
+            <div class="equation">
+                3 × 3 × 3 × 3 = 81
+            </div>
+            
+            <p>Count them: that's <strong>four 3s</strong> being multiplied together.</p>
+            
+            <div class="highlight" style="background: #fff3e0; border-color: #ff9800;">
+                <p>⚠️ <strong>IMPORTANT:</strong> The exponent does NOT mean "multiply by this number"!</p>
+                <p><span class="power">3<sup>4</sup></span> does NOT mean 3 × 4 = 12</p>
+                <p>It means 3 × 3 × 3 × 3 = 81</p>
+                <p><strong>The exponent tells you how many times the base appears in the multiplication.</strong></p>
+            </div>
+            
+            <h2>Let's see more examples:</h2>
+            
+            <div class="exercise">
+                <div class="equation">
+                    <span class="power">2<sup>3</sup></span> = 2 × 2 × 2 = 8
+                </div>
+                <p style="text-align: center; color: #666;">(That's three 2s multiplied together)</p>
+            </div>
+            
+            <div class="exercise">
+                <div class="equation">
+                    <span class="power">5<sup>2</sup></span> = 5 × 5 = 25
+                </div>
+                <p style="text-align: center; color: #666;">(That's two 5s multiplied together)</p>
+            </div>
+            
+            <div class="exercise">
+                <div class="equation">
+                    <span class="power">4<sup>3</sup></span> = 4 × 4 × 4 = 64
+                </div>
+                <p style="text-align: center; color: #666;">(That's three 4s multiplied together)</p>
+            </div>
+            
+            <div class="highlight">
+                <p>📝 <strong>The pattern:</strong></p>
+                <p style="font-size: 20px;">Always think: <em>"Base × Base × Base..."</em> (as many times as the exponent says)</p>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="goToSection(1)">← Back</button>
+                <button class="btn" onclick="goToSection(3)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Section 3: Squares Are Actually Squares -->
+        <div class="section" id="section3">
+            <div class="step-label">Section 3</div>
+            <h1>Squares Are Actually Squares!</h1>
+            
+            <p>You might hear people say "four squared" instead of "four to the power of two."</p>
+            
+            <p><strong>Why "squared"?</strong> Let's see!</p>
+            
+            <p>Look at <span class="power">4<sup>2</sup></span> = 4 × 4 = 16</p>
+            
+            <p>Now look at this grid with 4 rows and 4 columns:</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                </div>
+                <div class="grid-label">4 × 4 = 16 little squares!</div>
+            </div>
+            
+            <div class="highlight">
+                <p>🎯 <strong>It's called "squared" because it makes an actual square shape!</strong></p>
+                <p>When you have the same number for width and height, you get a square — and the total number of cells is that number "squared."</p>
+            </div>
+            
+            <h2>See the pattern:</h2>
+            
+            <div class="grid-container">
+                <div class="grid-example">
+                    <div class="grid" style="grid-template-columns: repeat(2, 1fr);">
+                        <div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-label">2² = 4</div>
+                </div>
+                
+                <div class="grid-example">
+                    <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-label">3² = 9</div>
+                </div>
+                
+                <div class="grid-example">
+                    <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-label">4² = 16</div>
+                </div>
+                
+                <div class="grid-example">
+                    <div class="grid" style="grid-template-columns: repeat(5, 1fr);">
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                        <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                    </div>
+                    <div class="grid-label">5² = 25</div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p>💡 <strong>Real-world connection:</strong> This is exactly how we calculate the area of a square!</p>
+                <p>A square room that's 5 meters on each side has an area of 5² = 25 square meters.</p>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="goToSection(2)">← Back</button>
+                <button class="btn" onclick="goToSection(4)">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Section 4: Practice - Expand Then Calculate -->
+        <div class="section" id="section4">
+            <div class="step-label">Section 4</div>
+            <h1>Practice: Expand, Then Calculate</h1>
+            
+            <p>Now it's your turn! For each power, you'll do two things:</p>
+            <ol style="margin-left: 20px; margin-bottom: 20px; line-height: 2;">
+                <li><strong>Write out the expanded form</strong> (show all the multiplications)</li>
+                <li><strong>Calculate the answer</strong></li>
+            </ol>
+            
+            <div class="exercise" id="ex1">
+                <div class="exercise-prompt">
+                    <span class="power">2<sup>4</sup></span> = ?
+                </div>
+                <div class="exercise-row">
+                    <span>Step 1 — Expanded form:</span>
+                    <input type="text" id="ex1expand" placeholder="? × ? × ? × ?">
+                </div>
+                <div class="exercise-row">
+                    <span>Step 2 — Answer:</span>
+                    <input type="number" id="ex1answer" placeholder="?">
+                    <button class="btn" onclick="checkExercise1()">Check</button>
+                </div>
+                <div class="feedback" id="ex1feedback"></div>
+            </div>
+            
+            <div class="exercise" id="ex2" style="display: none;">
+                <div class="exercise-prompt">
+                    <span class="power">3<sup>3</sup></span> = ?
+                </div>
+                <div class="exercise-row">
+                    <span>Step 1 — Expanded form:</span>
+                    <input type="text" id="ex2expand" placeholder="? × ? × ?">
+                </div>
+                <div class="exercise-row">
+                    <span>Step 2 — Answer:</span>
+                    <input type="number" id="ex2answer" placeholder="?">
+                    <button class="btn" onclick="checkExercise2()">Check</button>
+                </div>
+                <div class="feedback" id="ex2feedback"></div>
+            </div>
+            
+            <div class="exercise" id="ex3" style="display: none;">
+                <div class="exercise-prompt">
+                    <span class="power">5<sup>3</sup></span> = ?
+                </div>
+                <div class="exercise-row">
+                    <span>Step 1 — Expanded form:</span>
+                    <input type="text" id="ex3expand" placeholder="? × ? × ?">
+                </div>
+                <div class="exercise-row">
+                    <span>Step 2 — Answer:</span>
+                    <input type="number" id="ex3answer" placeholder="?">
+                    <button class="btn" onclick="checkExercise3()">Check</button>
+                </div>
+                <div class="feedback" id="ex3feedback"></div>
+            </div>
+            
+            <div class="exercise" id="ex4" style="display: none;">
+                <div class="exercise-prompt">
+                    <span class="power">4<sup>2</sup></span> = ?
+                </div>
+                <div class="exercise-row">
+                    <span>Step 1 — Expanded form:</span>
+                    <input type="text" id="ex4expand" placeholder="? × ?">
+                </div>
+                <div class="exercise-row">
+                    <span>Step 2 — Answer:</span>
+                    <input type="number" id="ex4answer" placeholder="?">
+                    <button class="btn" onclick="checkExercise4()">Check</button>
+                </div>
+                <div class="feedback" id="ex4feedback"></div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="goToSection(3)">← Back</button>
+                <button class="btn" onclick="goToSection(5)" id="next4" disabled>Continue →</button>
+            </div>
+        </div>
+
+        <!-- Section 5: Going the Other Direction -->
+        <div class="section" id="section5">
+            <div class="step-label">Section 5</div>
+            <h1>Going the Other Direction</h1>
+            
+            <p>Now let's practice the reverse: I'll give you the <strong>expanded form</strong>, and you write it as a <strong>power</strong>.</p>
+            
+            <div class="exercise" id="rev1">
+                <div class="exercise-row">
+                    <span class="reverse-prompt">7 × 7 × 7 =</span>
+                    <div class="power-input">
+                        <input type="number" id="rev1base" class="base-input">
+                        <input type="number" id="rev1exp" class="exp-input">
+                    </div>
+                    <button class="btn" onclick="checkReverse1()">Check</button>
+                </div>
+                <div class="feedback" id="rev1feedback"></div>
+            </div>
+            
+            <div class="exercise" id="rev2" style="display: none;">
+                <div class="exercise-row">
+                    <span class="reverse-prompt">6 × 6 =</span>
+                    <div class="power-input">
+                        <input type="number" id="rev2base" class="base-input">
+                        <input type="number" id="rev2exp" class="exp-input">
+                    </div>
+                    <button class="btn" onclick="checkReverse2()">Check</button>
+                </div>
+                <div class="feedback" id="rev2feedback"></div>
+            </div>
+            
+            <div class="exercise" id="rev3" style="display: none;">
+                <div class="exercise-row">
+                    <span class="reverse-prompt">2 × 2 × 2 × 2 × 2 =</span>
+                    <div class="power-input">
+                        <input type="number" id="rev3base" class="base-input">
+                        <input type="number" id="rev3exp" class="exp-input">
+                    </div>
+                    <button class="btn" onclick="checkReverse3()">Check</button>
+                </div>
+                <div class="feedback" id="rev3feedback"></div>
+            </div>
+            
+            <div class="exercise" id="rev4" style="display: none;">
+                <div class="exercise-row">
+                    <span class="reverse-prompt">9 × 9 × 9 × 9 =</span>
+                    <div class="power-input">
+                        <input type="number" id="rev4base" class="base-input">
+                        <input type="number" id="rev4exp" class="exp-input">
+                    </div>
+                    <button class="btn" onclick="checkReverse4()">Check</button>
+                </div>
+                <div class="feedback" id="rev4feedback"></div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="goToSection(4)">← Back</button>
+                <button class="btn" onclick="goToSection(6)" id="next5" disabled>Continue to Quiz →</button>
+            </div>
+        </div>
+
+        <!-- Section 6: Final Quiz -->
+        <div class="section" id="section6">
+            <div class="step-label">Section 6</div>
+            <h1>Final Quiz! 🎯</h1>
+            
+            <p>Let's see what you've learned! Answer all 6 questions.</p>
+            
+            <div class="quiz-question" id="q1">
+                <div class="quiz-number">Question 1 of 6</div>
+                <p><strong>What is the expanded form of 3⁴?</strong></p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectQuiz(1, 'a')">3 × 4</div>
+                    <div class="quiz-option" onclick="selectQuiz(1, 'b')">3 × 3 × 3 × 3</div>
+                    <div class="quiz-option" onclick="selectQuiz(1, 'c')">4 × 4 × 4</div>
+                    <div class="quiz-option" onclick="selectQuiz(1, 'd')">3 + 3 + 3 + 3</div>
+                </div>
+                <div class="feedback" id="q1feedback"></div>
+            </div>
+            
+            <div class="quiz-question" id="q2" style="display: none;">
+                <div class="quiz-number">Question 2 of 6</div>
+                <p><strong>Calculate: 2⁵ = ?</strong></p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectQuiz(2, 'a')">10</div>
+                    <div class="quiz-option" onclick="selectQuiz(2, 'b')">25</div>
+                    <div class="quiz-option" onclick="selectQuiz(2, 'c')">32</div>
+                    <div class="quiz-option" onclick="selectQuiz(2, 'd')">64</div>
+                </div>
+                <div class="feedback" id="q2feedback"></div>
+            </div>
+            
+            <div class="quiz-question" id="q3" style="display: none;">
+                <div class="quiz-number">Question 3 of 6</div>
+                <p><strong>Write as a power: 8 × 8 × 8 = ?</strong></p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectQuiz(3, 'a')">8³</div>
+                    <div class="quiz-option" onclick="selectQuiz(3, 'b')">3⁸</div>
+                    <div class="quiz-option" onclick="selectQuiz(3, 'c')">8 × 3</div>
+                    <div class="quiz-option" onclick="selectQuiz(3, 'd')">24¹</div>
+                </div>
+                <div class="feedback" id="q3feedback"></div>
+            </div>
+            
+            <div class="quiz-question" id="q4" style="display: none;">
+                <div class="quiz-number">Question 4 of 6</div>
+                <p><strong>In the expression 5⁴, what does the 4 tell you?</strong></p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectQuiz(4, 'a')">Multiply 5 by 4</div>
+                    <div class="quiz-option" onclick="selectQuiz(4, 'b')">Add 4 to 5</div>
+                    <div class="quiz-option" onclick="selectQuiz(4, 'c')">How many times 5 appears in the multiplication</div>
+                    <div class="quiz-option" onclick="selectQuiz(4, 'd')">The answer is 4</div>
+                </div>
+                <div class="feedback" id="q4feedback"></div>
+            </div>
+            
+            <div class="quiz-question" id="q5" style="display: none;">
+                <div class="quiz-number">Question 5 of 6</div>
+                <p><strong>Which is bigger: 3⁴ or 4³?</strong></p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectQuiz(5, 'a')">3⁴ (which equals 81)</div>
+                    <div class="quiz-option" onclick="selectQuiz(5, 'b')">4³ (which equals 64)</div>
+                    <div class="quiz-option" onclick="selectQuiz(5, 'c')">They're equal</div>
+                </div>
+                <div class="feedback" id="q5feedback"></div>
+            </div>
+            
+            <div class="quiz-question" id="q6" style="display: none;">
+                <div class="quiz-number">Question 6 of 6</div>
+                <p><strong>Why is 6² called "six squared"?</strong></p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectQuiz(6, 'a')">Because the answer has two digits</div>
+                    <div class="quiz-option" onclick="selectQuiz(6, 'b')">Because 6 × 6 makes a square shape</div>
+                    <div class="quiz-option" onclick="selectQuiz(6, 'c')">Because you write a small 2</div>
+                    <div class="quiz-option" onclick="selectQuiz(6, 'd')">It's just a random name</div>
+                </div>
+                <div class="feedback" id="q6feedback"></div>
+            </div>
+            
+            <!-- Final Score -->
+            <div class="final-score" id="finalScore" style="display: none;">
+                <div class="celebration">🎉</div>
+                <h1>Quiz Complete!</h1>
+                <div class="score-circle">
+                    <div class="score-number" id="scoreNum">0</div>
+                    <div class="score-label">out of 6</div>
+                </div>
+                <p id="scoreMessage"></p>
+                <button class="btn" onclick="location.reload()" style="margin-top: 20px;">Start Over</button>
+            </div>
+            
+            <div class="nav-buttons" id="quizNav">
+                <button class="btn btn-secondary" onclick="goToSection(5)">← Back</button>
+                <button class="btn" onclick="showResults()" id="showResultsBtn" disabled>See Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        let section4Complete = 0;
+        let section5Complete = 0;
+        let quizAnswers = {};
+        const correctQuizAnswers = {
+            1: 'b',
+            2: 'c',
+            3: 'a',
+            4: 'c',
+            5: 'a',
+            6: 'b'
+        };
+
+        function goToSection(num) {
+            document.getElementById('section' + currentSection).classList.remove('active');
+            document.getElementById('section' + num).classList.add('active');
+            
+            // Update progress
+            for (let i = 1; i <= 6; i++) {
+                const step = document.getElementById('step' + i);
+                const line = document.getElementById('line' + (i-1));
+                
+                if (i < num) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                    if (line) line.classList.add('completed');
+                } else if (i === num) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                    if (line) line.classList.remove('completed');
+                }
+            }
+            
+            currentSection = num;
+            window.scrollTo(0, 0);
+        }
+
+        // Section 1: Counting
+        function checkCount() {
+            const input = document.getElementById('countInput');
+            const feedback = document.getElementById('countFeedback');
+            const value = parseInt(input.value);
+            
+            if (value === 10) {
+                input.classList.add('correct');
+                input.classList.remove('incorrect');
+                feedback.innerHTML = "✅ <strong>Correct!</strong> There are exactly 10 twos. That was tedious to count, right?";
+                feedback.className = 'feedback success show';
+                document.getElementById('section1Reveal').classList.add('show');
+                document.getElementById('next1').disabled = false;
+            } else {
+                input.classList.add('incorrect');
+                input.classList.remove('correct');
+                feedback.innerHTML = "❌ Not quite! Try counting again carefully. Point at each 2 as you count.";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        // Section 4: Expand exercises
+        function normalizeExpanded(str) {
+            return str.replace(/\s/g, '').replace(/[x×\*]/gi, '×').toLowerCase();
+        }
+
+        function checkExercise1() {
+            const expand = document.getElementById('ex1expand').value;
+            const answer = document.getElementById('ex1answer').value;
+            const feedback = document.getElementById('ex1feedback');
+            
+            const correctExpand = normalizeExpanded(expand) === '2×2×2×2';
+            const correctAnswer = parseInt(answer) === 16;
+            
+            if (correctExpand && correctAnswer) {
+                feedback.innerHTML = "✅ <strong>Perfect!</strong> 2⁴ = 2 × 2 × 2 × 2 = 16";
+                feedback.className = 'feedback success show';
+                document.getElementById('ex2').style.display = 'block';
+                section4Complete++;
+                checkSection4Complete();
+            } else if (!correctExpand) {
+                feedback.innerHTML = "❌ Check your expanded form. Remember: 2⁴ means four 2s multiplied together.";
+                feedback.className = 'feedback error show';
+            } else {
+                feedback.innerHTML = "❌ Your expanded form is right! But double-check the calculation: 2 × 2 = 4, then 4 × 2 = 8, then 8 × 2 = ?";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkExercise2() {
+            const expand = document.getElementById('ex2expand').value;
+            const answer = document.getElementById('ex2answer').value;
+            const feedback = document.getElementById('ex2feedback');
+            
+            const correctExpand = normalizeExpanded(expand) === '3×3×3';
+            const correctAnswer = parseInt(answer) === 27;
+            
+            if (correctExpand && correctAnswer) {
+                feedback.innerHTML = "✅ <strong>Excellent!</strong> 3³ = 3 × 3 × 3 = 27";
+                feedback.className = 'feedback success show';
+                document.getElementById('ex3').style.display = 'block';
+                section4Complete++;
+                checkSection4Complete();
+            } else if (!correctExpand) {
+                feedback.innerHTML = "❌ Check your expanded form. 3³ means three 3s multiplied together.";
+                feedback.className = 'feedback error show';
+            } else {
+                feedback.innerHTML = "❌ Expanded form is correct! Try the calculation again: 3 × 3 = 9, then 9 × 3 = ?";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkExercise3() {
+            const expand = document.getElementById('ex3expand').value;
+            const answer = document.getElementById('ex3answer').value;
+            const feedback = document.getElementById('ex3feedback');
+            
+            const correctExpand = normalizeExpanded(expand) === '5×5×5';
+            const correctAnswer = parseInt(answer) === 125;
+            
+            if (correctExpand && correctAnswer) {
+                feedback.innerHTML = "✅ <strong>Great job!</strong> 5³ = 5 × 5 × 5 = 125";
+                feedback.className = 'feedback success show';
+                document.getElementById('ex4').style.display = 'block';
+                section4Complete++;
+                checkSection4Complete();
+            } else if (!correctExpand) {
+                feedback.innerHTML = "❌ Check your expanded form. 5³ means three 5s multiplied together.";
+                feedback.className = 'feedback error show';
+            } else {
+                feedback.innerHTML = "❌ Expanded form is right! Calculate: 5 × 5 = 25, then 25 × 5 = ?";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkExercise4() {
+            const expand = document.getElementById('ex4expand').value;
+            const answer = document.getElementById('ex4answer').value;
+            const feedback = document.getElementById('ex4feedback');
+            
+            const correctExpand = normalizeExpanded(expand) === '4×4';
+            const correctAnswer = parseInt(answer) === 16;
+            
+            if (correctExpand && correctAnswer) {
+                feedback.innerHTML = "✅ <strong>You've got it!</strong> 4² = 4 × 4 = 16";
+                feedback.className = 'feedback success show';
+                section4Complete++;
+                checkSection4Complete();
+            } else if (!correctExpand) {
+                feedback.innerHTML = "❌ Check your expanded form. 4² means two 4s multiplied together.";
+                feedback.className = 'feedback error show';
+            } else {
+                feedback.innerHTML = "❌ Expanded form is correct! What's 4 × 4?";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkSection4Complete() {
+            if (section4Complete >= 4) {
+                document.getElementById('next4').disabled = false;
+            }
+        }
+
+        // Section 5: Reverse exercises
+        function checkReverse1() {
+            const base = document.getElementById('rev1base').value;
+            const exp = document.getElementById('rev1exp').value;
+            const feedback = document.getElementById('rev1feedback');
+            
+            if (parseInt(base) === 7 && parseInt(exp) === 3) {
+                feedback.innerHTML = "✅ <strong>Correct!</strong> 7 × 7 × 7 = 7³";
+                feedback.className = 'feedback success show';
+                document.getElementById('rev2').style.display = 'block';
+                section5Complete++;
+                checkSection5Complete();
+            } else {
+                feedback.innerHTML = "❌ Think about it: what number is being multiplied? How many times does it appear?";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkReverse2() {
+            const base = document.getElementById('rev2base').value;
+            const exp = document.getElementById('rev2exp').value;
+            const feedback = document.getElementById('rev2feedback');
+            
+            if (parseInt(base) === 6 && parseInt(exp) === 2) {
+                feedback.innerHTML = "✅ <strong>Perfect!</strong> 6 × 6 = 6²";
+                feedback.className = 'feedback success show';
+                document.getElementById('rev3').style.display = 'block';
+                section5Complete++;
+                checkSection5Complete();
+            } else {
+                feedback.innerHTML = "❌ Count how many 6s there are — that's your exponent!";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkReverse3() {
+            const base = document.getElementById('rev3base').value;
+            const exp = document.getElementById('rev3exp').value;
+            const feedback = document.getElementById('rev3feedback');
+            
+            if (parseInt(base) === 2 && parseInt(exp) === 5) {
+                feedback.innerHTML = "✅ <strong>Excellent!</strong> 2 × 2 × 2 × 2 × 2 = 2⁵";
+                feedback.className = 'feedback success show';
+                document.getElementById('rev4').style.display = 'block';
+                section5Complete++;
+                checkSection5Complete();
+            } else {
+                feedback.innerHTML = "❌ Count the 2s carefully — there are five of them!";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkReverse4() {
+            const base = document.getElementById('rev4base').value;
+            const exp = document.getElementById('rev4exp').value;
+            const feedback = document.getElementById('rev4feedback');
+            
+            if (parseInt(base) === 9 && parseInt(exp) === 4) {
+                feedback.innerHTML = "✅ <strong>You're ready for the quiz!</strong> 9 × 9 × 9 × 9 = 9⁴";
+                feedback.className = 'feedback success show';
+                section5Complete++;
+                checkSection5Complete();
+            } else {
+                feedback.innerHTML = "❌ The base is 9. How many 9s are being multiplied?";
+                feedback.className = 'feedback error show';
+            }
+        }
+
+        function checkSection5Complete() {
+            if (section5Complete >= 4) {
+                document.getElementById('next5').disabled = false;
+            }
+        }
+
+        // Section 6: Quiz
+        let currentQuestion = 1;
+        
+        function selectQuiz(qNum, answer) {
+            const options = document.querySelectorAll(`#q${qNum} .quiz-option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            event.target.classList.add('selected');
+            quizAnswers[qNum] = answer;
+            
+            const feedback = document.getElementById(`q${qNum}feedback`);
+            const isCorrect = answer === correctQuizAnswers[qNum];
+            
+            // Show feedback
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                if (opt.textContent.includes(getCorrectText(qNum))) {
+                    opt.classList.add('correct');
+                }
+            });
+            if (!isCorrect) {
+                event.target.classList.add('incorrect');
+            }
+            
+            if (isCorrect) {
+                feedback.innerHTML = "✅ <strong>Correct!</strong> " + getExplanation(qNum);
+                feedback.className = 'feedback success show';
+            } else {
+                feedback.innerHTML = "❌ " + getExplanation(qNum);
+                feedback.className = 'feedback error show';
+            }
+            
+            // Show next question after delay
+            setTimeout(() => {
+                if (qNum < 6) {
+                    document.getElementById(`q${qNum + 1}`).style.display = 'block';
+                    document.getElementById(`q${qNum + 1}`).scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    document.getElementById('showResultsBtn').disabled = false;
+                }
+            }, 1500);
+        }
+
+        function getCorrectText(qNum) {
+            const texts = {
+                1: '3 × 3 × 3 × 3',
+                2: '32',
+                3: '8³',
+                4: 'How many times',
+                5: '81',
+                6: 'square shape'
+            };
+            return texts[qNum];
+        }
+
+        function getExplanation(qNum) {
+            const explanations = {
+                1: "3⁴ means four 3s multiplied: 3 × 3 × 3 × 3",
+                2: "2⁵ = 2 × 2 × 2 × 2 × 2 = 32",
+                3: "Three 8s being multiplied = 8³",
+                4: "The exponent tells you how many times the base appears in the multiplication!",
+                5: "3⁴ = 81 is bigger than 4³ = 64",
+                6: "A 6×6 arrangement makes an actual square shape — that's why we call it 'squared'!"
+            };
+            return explanations[qNum];
+        }
+
+        function showResults() {
+            let score = 0;
+            for (let i = 1; i <= 6; i++) {
+                if (quizAnswers[i] === correctQuizAnswers[i]) {
+                    score++;
+                }
+            }
+            
+            document.getElementById('quizNav').style.display = 'none';
+            document.querySelectorAll('.quiz-question').forEach(q => q.style.display = 'none');
+            
+            const finalScore = document.getElementById('finalScore');
+            finalScore.style.display = 'block';
+            document.getElementById('scoreNum').textContent = score;
+            
+            const messages = {
+                6: "🌟 Perfect score! You completely understand powers and exponents!",
+                5: "🎉 Excellent work! You've got a strong grasp of powers!",
+                4: "👍 Good job! You understand the basics well!",
+                3: "📚 Nice effort! Review the sections you found tricky.",
+                2: "💪 Keep practicing! Try going through the lesson again.",
+                1: "🔄 Don't worry! Math takes practice. Start from the beginning!",
+                0: "🔄 Let's try again! Read through each section carefully."
+            };
+            
+            document.getElementById('scoreMessage').textContent = messages[score];
+        }
+
+        // Allow Enter key to submit
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement.id === 'countInput') {
+                    checkCount();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
